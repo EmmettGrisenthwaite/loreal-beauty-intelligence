@@ -32,28 +32,32 @@ export default function Home() {
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    try {
-      const saved = window.localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved) as ChatMessage[];
-        const validHistory = parsed.filter(
-          (message) =>
-            (message.role === "user" || message.role === "assistant") &&
-            typeof message.content === "string",
-        );
-        if (validHistory.length > 0) {
-          setMessages(validHistory.slice(-24));
-          const previousQuestion = [...validHistory]
-            .reverse()
-            .find((message) => message.role === "user");
-          if (previousQuestion) setLatestQuestion(previousQuestion.content);
+    const frame = window.requestAnimationFrame(() => {
+      try {
+        const saved = window.localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved) as ChatMessage[];
+          const validHistory = parsed.filter(
+            (message) =>
+              (message.role === "user" || message.role === "assistant") &&
+              typeof message.content === "string",
+          );
+          if (validHistory.length > 0) {
+            setMessages(validHistory.slice(-24));
+            const previousQuestion = [...validHistory]
+              .reverse()
+              .find((message) => message.role === "user");
+            if (previousQuestion) setLatestQuestion(previousQuestion.content);
+          }
         }
+      } catch {
+        window.localStorage.removeItem(STORAGE_KEY);
+      } finally {
+        setHasLoadedHistory(true);
       }
-    } catch {
-      window.localStorage.removeItem(STORAGE_KEY);
-    } finally {
-      setHasLoadedHistory(true);
-    }
+    });
+
+    return () => window.cancelAnimationFrame(frame);
   }, []);
 
   useEffect(() => {
@@ -235,7 +239,7 @@ export default function Home() {
           <h2>Advice that remembers<br />what matters.</h2>
           <p>
             The guide carries your preferences through the conversation, keeps your
-            latest question visible, and stays focused on L'Oreal beauty products and routines.
+            latest question visible, and stays focused on L&apos;Oreal beauty products and routines.
           </p>
         </div>
         <div className="feature-grid">
@@ -248,7 +252,7 @@ export default function Home() {
       <footer id="resources">
         <div className="footer-brand">
           <img src="/loreal-logo.png" alt="L'Oreal Paris" width={500} height={91} loading="lazy" />
-          <p>An educational AI chatbot concept. Not an official L'Oreal service.</p>
+          <p>An educational AI chatbot concept. Not an official L&apos;Oreal service.</p>
         </div>
         <div className="resource-links">
           <p>PROJECT RESOURCES</p>

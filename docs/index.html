@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Beauty Intelligence is a conversational L'Oreal beauty product and routine guide."
+    />
+    <meta name="theme-color" content="#f3efe7" />
+    <meta property="og:title" content="Beauty Intelligence | L'Oreal Chatbot" />
+    <meta
+      property="og:description"
+      content="Explore L'Oreal skincare, makeup, haircare, and fragrance through a personalized conversation."
+    />
+    <meta property="og:image" content="./og.png" />
+    <title>Beauty Intelligence | L'Oreal Chatbot</title>
+    <link rel="icon" href="./loreal-logo.png" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <section class="hero" id="chat">
+        <header class="site-header">
+          <a class="brand" href="#chat" aria-label="L'Oreal Paris Beauty Intelligence home">
+            <img src="./loreal-logo.png" alt="L'Oreal Paris" width="500" height="91" />
+            <span>Beauty Intelligence</span>
+          </a>
+          <nav aria-label="Primary navigation">
+            <a href="#approach">How it works</a>
+            <a href="#resources">Resources</a>
+          </nav>
+        </header>
+
+        <div class="hero-grid">
+          <div class="intro-copy">
+            <p class="eyebrow">PERSONALIZED BEAUTY, CONSIDERED</p>
+            <h1>Your beauty,<br />decoded.</h1>
+            <p class="lede">
+              Discover products and routines across skincare, makeup, haircare,
+              and fragrance - guided by your goals, preferences, and pace.
+            </p>
+            <div class="category-row" aria-label="Supported beauty categories">
+              <span>01 Skincare</span>
+              <span>02 Makeup</span>
+              <span>03 Haircare</span>
+              <span>04 Fragrance</span>
+            </div>
+          </div>
+
+          <section class="chat-card" aria-label="L'Oreal beauty chatbot">
+            <div class="chat-topbar">
+              <div>
+                <p>YOUR BEAUTY CONCIERGE</p>
+                <span class="status"><i aria-hidden="true"></i><b id="status">Ready to personalize</b></span>
+              </div>
+              <button class="text-button" id="clear-chat" type="button">New conversation</button>
+            </div>
+
+            <div class="latest-question">
+              <span>LATEST QUESTION</span>
+              <p id="latest-question">Start with a goal, concern, or favorite finish.</p>
+            </div>
+
+            <div class="messages" id="messages" aria-live="polite"></div>
+
+            <div class="quick-prompts" id="quick-prompts" aria-label="Suggested questions">
+              <button type="button">Build a simple morning skincare routine</button>
+              <button type="button">Help me find a natural-finish foundation</button>
+              <button type="button">Create a routine for dry, color-treated hair</button>
+              <button type="button">Which L'Oreal fragrances feel warm and elegant?</button>
+            </div>
+
+            <form class="composer" id="chat-form">
+              <label class="sr-only" for="beauty-question">Ask your beauty question</label>
+              <input
+                id="beauty-question"
+                placeholder="Ask about a product, routine, or beauty goal..."
+                autocomplete="off"
+                maxlength="500"
+              />
+              <button id="send-button" type="submit" disabled aria-label="Send question">
+                Send <span aria-hidden="true">-&gt;</span>
+              </button>
+            </form>
+            <p class="disclaimer">
+              Beauty guidance only. Always follow product labels and patch-test when appropriate.
+            </p>
+          </section>
+        </div>
+      </section>
+
+      <section class="approach" id="approach">
+        <p class="eyebrow">A MORE USEFUL CONVERSATION</p>
+        <div class="approach-heading">
+          <h2>Advice that remembers<br />what matters.</h2>
+          <p>
+            The guide carries your preferences through the conversation, keeps your
+            latest question visible, and stays focused on L'Oreal beauty products and routines.
+          </p>
+        </div>
+        <div class="feature-grid">
+          <article><span>01</span><h3>Tell us your goal</h3><p>Share your skin type, hair texture, desired finish, or fragrance mood.</p></article>
+          <article><span>02</span><h3>Refine together</h3><p>Continue the conversation without repeating names, needs, or earlier details.</p></article>
+          <article><span>03</span><h3>Leave with a plan</h3><p>Get an ordered routine, product ideas, and practical use notes.</p></article>
+        </div>
+      </section>
+
+      <footer id="resources">
+        <div class="footer-brand">
+          <img src="./loreal-logo.png" alt="L'Oreal Paris" width="500" height="91" loading="lazy" />
+          <p>An educational AI chatbot concept. Not an official L'Oreal service.</p>
+        </div>
+        <div class="resource-links">
+          <p>PROJECT RESOURCES</p>
+          <a href="https://github.com/GCA-Classroom/08-prj-loreal-chatbot/codespaces" target="_blank" rel="noreferrer">Starter Codespace <span>&nearr;</span></a>
+          <a href="https://www.futurebrand.com/our-work/loreal" target="_blank" rel="noreferrer">Brand identity study <span>&nearr;</span></a>
+          <a href="https://hello.monotype.com/rs/800-DWE-978/images/BrandReview_LOREAL.pdf" target="_blank" rel="noreferrer">Typography review <span>&nearr;</span></a>
+          <a href="https://platform.openai.com/api-keys" target="_blank" rel="noreferrer">OpenAI API keys <span>&nearr;</span></a>
+          <a href="https://www.cloudflare.com/" target="_blank" rel="noreferrer">Cloudflare <span>&nearr;</span></a>
+        </div>
+        <p class="copyright">&copy; 2026 BEAUTY INTELLIGENCE</p>
+      </footer>
+    </main>
+  </body>
+</html>

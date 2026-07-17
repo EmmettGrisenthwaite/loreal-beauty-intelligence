@@ -1,5 +1,8 @@
 # Beauty Intelligence - L'Oreal chatbot
 
+- [Live GitHub Pages chatbot](https://emmettgrisenthwaite.github.io/loreal-beauty-intelligence/)
+- [Public source repository](https://github.com/EmmettGrisenthwaite/loreal-beauty-intelligence)
+
 Beauty Intelligence is a responsive product and routine guide for L'Oreal skincare, makeup, haircare, and fragrance. It includes all three project LevelUps:
 
 - conversation history that remembers details across turns and reloads;
@@ -7,6 +10,8 @@ Beauty Intelligence is a responsive product and routine guide for L'Oreal skinca
 - distinct user and assistant message bubbles.
 
 The site works in curated demo mode without credentials. When `OPENAI_API_KEY` is available on the server, `/api/chat` uses the OpenAI Responses API with a beauty-only developer prompt. The key is never sent to the browser.
+
+The `docs/` directory contains a credential-free static edition for GitHub Pages. It preserves conversation history, the latest-question display, distinct message bubbles, quick prompts, and the beauty-only guardrail directly in the browser.
 
 ## Local setup
 
